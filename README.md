@@ -15,15 +15,15 @@ GPT-3.5 as a development model.
 
 ## Team
 
-| Role | Owner                       | Reg. Number   | Component                                                |
-|------|-----------------------------|---------------|----------------------------------------------------------|
-| 1    | Athuman Rajab Athuman       | 2023-04-00565 | Knowledge Engineering & Vector Database Architect        |
-| 2    | Willard Willbroad Karugaba  | 2023-04-04012 | Retrieval Engine & Prompt Engineering Specialist         |
-| 3    | Peter Sadick Ulomi          | 2023-04-13538 | LLM Integration & AI Reasoning Engineer                  |
-| 4    | Benson Godfrey Lyezia       | 2023-04-05800 | Backend API & System Integration Architect               |
-| 5    | Jesca John Kessy            | 2023-04-0432  | Frontend Engineer & Dual-Mode Interface Developer        |
+| Role | Owner                       |  Component                                                |
+|------|-----------------------------|-----------------------------------------------------------|
+| 1    | Athuman Rajab Athuman       |  Knowledge Engineering & Vector Database Architect        |
+| 2    | Willard Willbroad Karugaba  |  Retrieval Engine & Prompt Engineering Specialist         |
+| 3    | Peter Sadick Ulomi          |  LLM Integration & AI Reasoning Engineer                  |
+| 4    | Benson Godfrey Lyezia       |  Backend API & System Integration Architect               |
+| 5    | Jesca John Kessy            |  Frontend Engineer & Dual-Mode Interface Developer        |
 
-Project supervisor: **Dr. Masoud H. Mahundi**, University of Dar es Salaam.
+
 
 ## Repository structure
 
