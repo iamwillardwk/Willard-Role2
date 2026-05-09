@@ -1,0 +1,202 @@
+[
+  {
+    "id": "INF_001",
+    "category": "infectious",
+    "symptoms": "Adult male, 34 years old, fever and chills for 3 days, severe headache, rigors, body aches, generalised weakness. No recent travel outside Tanzania.",
+    "expected_top_diagnosis": "Malaria",
+    "chunks": [
+      "Malaria — Section 5.3\nMalaria is endemic in most of mainland Tanzania. Cardinal clinical features of uncomplicated falciparum malaria: fever (often with rigors), headache, chills, sweating, myalgia, generalised weakness. Diagnosis must be confirmed by parasitological testing (mRDT or microscopy of thick blood smear) before treatment is started. First-line treatment for uncomplicated cases is artemether-lumefantrine.",
+      "Typhoid Fever — Section 5.7\nClinical features include prolonged fever (often stepwise rising over several days), headache, abdominal pain, constipation or diarrhoea, relative bradycardia. Confirmatory testing: blood culture during the first week of illness. Widal test has limited diagnostic value due to false positives. First-line treatment: ciprofloxacin or ceftriaxone."
+    ]
+  },
+  {
+    "id": "INF_002",
+    "category": "infectious",
+    "symptoms": "Adult female, 28 years old, gradually rising fever for 8 days now reaching 39.5C, dull abdominal pain, constipation, mild relative bradycardia. Negative malaria test.",
+    "expected_top_diagnosis": "Typhoid Fever",
+    "chunks": [
+      "Typhoid Fever — Section 5.7\nClinical features include prolonged fever (often stepwise rising over several days), headache, abdominal pain, constipation or diarrhoea, relative bradycardia, hepatosplenomegaly in second week. Confirmatory testing: blood culture during the first week of illness; stool culture later. First-line treatment: ciprofloxacin or ceftriaxone.",
+      "Malaria — Section 5.3\nDiagnosis must be confirmed by parasitological testing using mRDT or microscopy of thick blood smear. A negative test in the presence of fever excludes acute uncomplicated malaria in most settings."
+    ]
+  },
+  {
+    "id": "INF_003",
+    "category": "infectious",
+    "symptoms": "Young adult, sudden onset of high fever, severe headache with retro-orbital pain, intense myalgia and arthralgia, maculopapular rash on trunk appearing on day 4.",
+    "expected_top_diagnosis": "Dengue Fever",
+    "chunks": [
+      "Dengue Fever — Section 5.11\nSudden onset of high fever, severe headache, retro-orbital pain, myalgia, arthralgia, frequently a maculopapular rash appearing on day 3-5. May progress to dengue haemorrhagic fever with bleeding manifestations and plasma leakage. Diagnosis: NS1 antigen testing in early disease, IgM antibody testing later. Management is supportive — no specific antiviral treatment.",
+      "Malaria — Section 5.3\nFever with rigors, headache, myalgia. Confirm by mRDT or microscopy of thick blood smear before treatment. Rash is not characteristic of malaria."
+    ]
+  },
+  {
+    "id": "INF_004",
+    "category": "infectious",
+    "symptoms": "Adult, persistent productive cough for 5 weeks, occasional haemoptysis, drenching night sweats, weight loss of about 6 kg over 2 months, low-grade fever.",
+    "expected_top_diagnosis": "Tuberculosis",
+    "chunks": [
+      "Pulmonary Tuberculosis — Section 6.2\nA cough of 2 weeks or longer is the cardinal symptom. Other features: haemoptysis, night sweats, unexplained weight loss, low-grade fever, fatigue. Diagnosis: sputum smear microscopy, GeneXpert MTB/RIF, or chest X-ray. Treatment: standard 6-month regimen of isoniazid, rifampicin, pyrazinamide, ethambutol followed by maintenance.",
+      "Community-Acquired Pneumonia — Section 6.1\nAcute cough, fever, dyspnoea, pleuritic chest pain over days. Distinguished from TB by acuity (days vs weeks) and absence of weight loss / night sweats."
+    ]
+  },
+  {
+    "id": "INF_005",
+    "category": "infectious",
+    "symptoms": "Adult male reporting blood in urine for 2 weeks, lower abdominal discomfort, frequent freshwater swimming in Lake Victoria during work as a fisherman.",
+    "expected_top_diagnosis": "Schistosomiasis",
+    "chunks": [
+      "Urinary Schistosomiasis — Section 5.14\nCaused by Schistosoma haematobium. Endemic in Lake Victoria region. Clinical features: terminal haematuria, dysuria, lower abdominal pain, history of freshwater contact. Diagnosis: microscopy of urine for ova (best mid-day specimen), serology. Treatment: praziquantel single dose.",
+      "Urinary Tract Infection — Section 7.4\nDysuria, frequency, suprapubic pain. Haematuria possible but less common. Diagnosis: urine dipstick (leucocytes, nitrites), culture. Treatment: nitrofurantoin or ciprofloxacin."
+    ]
+  },
+  {
+    "id": "INF_006",
+    "category": "infectious",
+    "symptoms": "Adult presenting with sudden profuse watery rice-water diarrhoea for 6 hours, multiple episodes, severe vomiting, marked dehydration with sunken eyes and reduced skin turgor.",
+    "expected_top_diagnosis": "Cholera",
+    "chunks": [
+      "Cholera — Section 5.9\nAcute profuse painless watery diarrhoea (described as rice-water stools), vomiting, rapid severe dehydration, hypovolaemic shock. Caused by Vibrio cholerae. Diagnosis: stool microscopy and culture; rapid antigen tests. Treatment: prompt rehydration with ORS or IV fluids; antibiotics (doxycycline) for severe cases.",
+      "Acute Gastroenteritis — Section 5.10\nDiarrhoea (often with blood or mucus), abdominal cramps, fever. Pathogens: rotavirus, Shigella, Salmonella, E. coli. Diagnosis and management depend on severity and dehydration assessment."
+    ]
+  },
+  {
+    "id": "INF_007",
+    "category": "infectious",
+    "symptoms": "Adult known HIV-positive on first-line ART for 6 months but with poor adherence, presenting with progressive dry cough for 3 weeks, increasing dyspnoea, weight loss, oral thrush. CD4 not recently checked.",
+    "expected_top_diagnosis": "Pneumocystis Pneumonia",
+    "chunks": [
+      "Pneumocystis jirovecii Pneumonia — Section 8.5\nMost common opportunistic infection in advanced HIV (CD4 < 200). Insidious onset of dry cough, progressive dyspnoea on exertion, low-grade fever, weight loss. Diagnosis: chest X-ray (bilateral interstitial infiltrates), induced sputum or BAL for PCP. Treatment: cotrimoxazole high-dose; steroids if hypoxic.",
+      "Pulmonary Tuberculosis — Section 6.2\nCough of 2+ weeks, haemoptysis, night sweats, weight loss. Always considered in HIV patients. Diagnosis: GeneXpert MTB/RIF on sputum."
+    ]
+  },
+  {
+    "id": "INF_008",
+    "category": "infectious",
+    "symptoms": "Adult presenting 3 hours after being bitten by an unknown stray dog on the calf. Wound bleeding, dog has run away. No previous rabies vaccination.",
+    "expected_top_diagnosis": "Rabies (post-exposure prophylaxis)",
+    "chunks": [
+      "Rabies — Post-Exposure Prophylaxis — Section 5.20\nAny mammal bite from an unobserved or rabid animal warrants immediate treatment. Wash wound thoroughly with soap and water for 15 minutes. Administer rabies vaccine (day 0, 3, 7, 14, 28) and rabies immunoglobulin into and around the wound for category III exposures. Tetanus prophylaxis if indicated.",
+      "Wound Infections — Section 7.7\nAnimal bites are at high risk for Pasteurella, Staphylococcus and anaerobic infections. Prophylactic amoxicillin-clavulanate is recommended for deep or contaminated bite wounds."
+    ]
+  },
+  {
+    "id": "PED_001",
+    "category": "paediatric",
+    "symptoms": "Child, 2 years old, cough and fever for 4 days, fast breathing (52 breaths/min), visible chest indrawing, unable to drink, lethargic.",
+    "expected_top_diagnosis": "Severe Pneumonia",
+    "chunks": [
+      "Severe Pneumonia in Children — Section 9.3\nChild with cough or difficulty breathing, plus any of: chest indrawing, fast breathing (>50 in 2-12 month, >40 in 1-5 years), inability to drink, convulsions, lethargy, or central cyanosis. Manage as severe — refer urgently. First-line: IV ampicillin plus gentamicin; oxygen if hypoxic.",
+      "Bronchiolitis — Section 9.4\nViral respiratory illness in infants under 2 years, characterised by wheeze and respiratory distress. Generally supportive management; antibiotics not routinely indicated."
+    ]
+  },
+  {
+    "id": "PED_002",
+    "category": "paediatric",
+    "symptoms": "Child, 18 months, brought by mother due to swollen feet and face, hair changes (lighter and brittle), apathetic, poor appetite, recurrent diarrhoea. Family is food-insecure.",
+    "expected_top_diagnosis": "Severe Acute Malnutrition (Kwashiorkor)",
+    "chunks": [
+      "Severe Acute Malnutrition — Section 10.1\nKwashiorkor: bilateral pitting oedema (feet, legs, hands, face), hair changes (depigmentation, sparseness), apathy, dermatosis. Marasmus: severe wasting, prominent ribs, absence of subcutaneous fat. Manage per WHO 10-step protocol: stabilisation phase (cautious feeding F-75), transition, then rehabilitation (F-100 or RUTF).",
+      "Acute Diarrhoea in Children — Section 10.5\nAssess dehydration; treat with ORS plans A/B/C as appropriate. Continue feeding. Zinc supplementation 10-20 mg daily for 10-14 days reduces severity."
+    ]
+  },
+  {
+    "id": "PED_003",
+    "category": "paediatric",
+    "symptoms": "Newborn, 5 days old, brought because of poor feeding, lethargy, hypothermia (35.5C), grunting, jaundice extending below knees. Birth at home, no antenatal care.",
+    "expected_top_diagnosis": "Neonatal Sepsis",
+    "chunks": [
+      "Neonatal Sepsis — Section 9.1\nDanger signs in a neonate: poor feeding, lethargy, hypothermia or fever, grunting, fast breathing, convulsions, severe jaundice, prolonged capillary refill. Sepsis must be presumed and treated. Investigations: full blood count, blood culture, lumbar puncture if stable. Empirical IV antibiotics: ampicillin plus gentamicin.",
+      "Neonatal Jaundice — Section 9.2\nVisible jaundice within first 24 hours, or extending to palms and soles, or persisting beyond 14 days, requires investigation. Phototherapy or exchange transfusion based on bilirubin level and risk factors."
+    ]
+  },
+  {
+    "id": "PED_004",
+    "category": "paediatric",
+    "symptoms": "Child, 11 months, profuse watery diarrhoea for 2 days (8+ stools), vomiting, sunken eyes, slow skin pinch return, restless and irritable, drinks eagerly.",
+    "expected_top_diagnosis": "Diarrhoea with Some Dehydration",
+    "chunks": [
+      "Acute Diarrhoea in Children — Section 10.5\nClassify by dehydration: NO DEHYDRATION (no signs), SOME DEHYDRATION (two of: restless/irritable, sunken eyes, drinks eagerly, slow skin pinch), SEVERE DEHYDRATION (lethargic/unconscious, sunken eyes, unable to drink, very slow skin pinch). Treat per Plan A, B or C. Zinc 10-20 mg daily 10-14 days.",
+      "Severe Acute Malnutrition — Section 10.1\nDifferentiated assessment from straightforward dehydration: in SAM the skin pinch is unreliable; rehydrate cautiously with ReSoMal not standard ORS."
+    ]
+  },
+  {
+    "id": "MAT_001",
+    "category": "maternal",
+    "symptoms": "Pregnant woman, 32 weeks gestation, severe headache, blurred vision, epigastric pain, BP 165/115 on two readings, urine dipstick 3+ proteinuria, pitting oedema of feet.",
+    "expected_top_diagnosis": "Severe Pre-eclampsia",
+    "chunks": [
+      "Pre-eclampsia and Eclampsia — Section 11.4\nPre-eclampsia: BP ≥ 140/90 with proteinuria after 20 weeks gestation. SEVERE features: BP ≥ 160/110, severe headache, visual disturbances, epigastric pain, oliguria, deranged LFTs, thrombocytopenia, pulmonary oedema. Manage urgently: magnesium sulphate for seizure prophylaxis, antihypertensive (hydralazine or labetalol), plan timely delivery.",
+      "Gestational Hypertension — Section 11.3\nBP ≥ 140/90 after 20 weeks without proteinuria or end-organ features. Managed expectantly with monitoring; convert to pre-eclampsia diagnosis if proteinuria or severe features develop."
+    ]
+  },
+  {
+    "id": "MAT_002",
+    "category": "maternal",
+    "symptoms": "Woman, immediately postpartum (15 minutes after vaginal delivery), heavy continuous vaginal bleeding estimated at 700 mL, soft uterus, pale and clammy.",
+    "expected_top_diagnosis": "Postpartum Haemorrhage",
+    "chunks": [
+      "Postpartum Haemorrhage — Section 11.7\nDefinition: blood loss ≥ 500 mL after vaginal delivery or ≥ 1000 mL after caesarean. Causes: tone (uterine atony — most common), trauma, tissue (retained products), thrombin (coagulopathy). Initial management: uterine massage, IV oxytocin, IV fluids, group and crossmatch blood. Escalate to surgical management if bleeding persists.",
+      "Retained Placenta — Section 11.8\nFailure to deliver placenta within 30 minutes of birth. Manage with controlled cord traction, manual removal under anaesthesia if needed. Prophylactic antibiotics indicated."
+    ]
+  },
+  {
+    "id": "MAT_003",
+    "category": "maternal",
+    "symptoms": "Primigravida in second stage of labour for 3 hours despite good contractions, fetal head not descending, marked moulding, mother exhausted, fetal heart rate 165.",
+    "expected_top_diagnosis": "Obstructed Labour",
+    "chunks": [
+      "Obstructed Labour — Section 11.9\nFailure of progress despite adequate uterine activity in active first stage (>4 hr) or second stage (>2 hr in primigravida, >1 hr in multipara). Signs: marked moulding, caput succedaneum, Bandl's ring, fetal distress, maternal exhaustion. Urgent caesarean section is usually required; correct dehydration and fetal monitoring while preparing.",
+      "Prolonged Labour — Section 11.6\nLabour exceeding 18 hours from established active phase. Distinguished from obstructed labour by absence of mechanical signs."
+    ]
+  },
+  {
+    "id": "EMR_001",
+    "category": "emergency",
+    "symptoms": "Adult known asthmatic, sudden severe breathlessness, unable to complete sentences, audible wheeze, respiratory rate 32, peak flow 30% predicted, using accessory muscles, agitated.",
+    "expected_top_diagnosis": "Acute Severe Asthma",
+    "chunks": [
+      "Acute Severe Asthma — Section 12.3\nFeatures: inability to complete sentences, RR ≥ 25, HR ≥ 110, PEF 33-50% predicted. LIFE-THREATENING features: silent chest, cyanosis, exhaustion, altered consciousness, PEF < 33%. Treatment: high-flow oxygen, nebulised salbutamol (back-to-back if needed) and ipratropium, IV/oral corticosteroids, magnesium sulphate IV in severe cases.",
+      "Anaphylaxis — Section 12.5\nAcute respiratory distress with urticaria, angioedema, hypotension, often after allergen exposure. First-line treatment is intramuscular adrenaline 0.5 mg."
+    ]
+  },
+  {
+    "id": "EMR_002",
+    "category": "emergency",
+    "symptoms": "Adult bitten by snake on the leg 90 minutes ago. Severe local pain and swelling extending to groin, two fang marks, gum bleeding, prolonged clotting on 20-minute whole blood clotting test.",
+    "expected_top_diagnosis": "Venomous Snake Bite (haemotoxic)",
+    "chunks": [
+      "Snake Bite — Section 12.8\nAssess for envenomation signs: progressive local swelling, fang marks, systemic features (bleeding, neurotoxicity, haemolysis). 20-minute whole blood clotting test is a bedside indicator of haemotoxic envenomation (e.g. saw-scaled viper, puff adder). Treatment: polyvalent antivenom IV; supportive care; tetanus prophylaxis. Avoid tourniquets and incisions.",
+      "Wound Infections — Section 7.7\nDeep contaminated wounds need prophylactic antibiotics (amoxicillin-clavulanate). Tetanus immunisation status should be confirmed."
+    ]
+  },
+  {
+    "id": "EMR_003",
+    "category": "emergency",
+    "symptoms": "Known type 1 diabetic, 22 years old, missed insulin doses for 2 days. Nausea, vomiting, deep rapid breathing, fruity breath odour, drowsy. Random glucose 28 mmol/L, urine dipstick: 3+ ketones.",
+    "expected_top_diagnosis": "Diabetic Ketoacidosis",
+    "chunks": [
+      "Diabetic Ketoacidosis — Section 13.2\nTriad: hyperglycaemia (glucose > 11 mmol/L), ketosis (urine 2+ or blood ketones ≥ 3.0), acidosis (pH < 7.3 or bicarbonate < 18). Features: nausea/vomiting, abdominal pain, Kussmaul breathing, fruity (acetone) breath, dehydration, altered mental state. Treatment: IV fluid resuscitation, IV insulin infusion, potassium replacement, search for trigger.",
+      "Hyperosmolar Hyperglycaemic State — Section 13.3\nMore common in type 2 diabetes. Glucose > 33 mmol/L without significant ketosis or acidosis. Profound dehydration; managed with cautious fluid replacement and insulin."
+    ]
+  },
+  {
+    "id": "AMB_001",
+    "category": "ambiguous",
+    "symptoms": "Adult known HIV-positive, CD4 last documented 180, presenting with fever 38.8C, chills, headache for 4 days, no cough, no diarrhoea. Lives in Mwanza (high malaria endemicity).",
+    "expected_top_diagnosis": "Malaria",
+    "chunks": [
+      "Malaria in HIV-Positive Patients — Section 5.4\nMalaria and HIV are co-endemic in Tanzania. Patients with HIV (especially CD4 < 200) have increased risk of severe malaria and treatment failure. Confirm by mRDT or microscopy. Treat as standard with artemether-lumefantrine; consider parasitaemia and severity.",
+      "Opportunistic Fever in HIV — Section 8.6\nFever in HIV: differential includes malaria, tuberculosis, bacteraemia, cryptococcal meningitis, atypical pneumonia. Investigate broadly: malaria smear, blood culture, CD4, sputum for TB."
+    ]
+  },
+  {
+    "id": "AMB_002",
+    "category": "ambiguous",
+    "symptoms": "Pregnant woman 30 weeks gestation, headache, fatigue, dizziness on standing, BP 150/100, urine 2+ proteinuria, marked pallor, conjunctival pallor, haemoglobin 6.8 g/dL.",
+    "expected_top_diagnosis": "Pre-eclampsia with Severe Anaemia",
+    "chunks": [
+      "Pre-eclampsia and Eclampsia — Section 11.4\nBP ≥ 140/90 with proteinuria after 20 weeks. Severe features include BP ≥ 160/110, headache, visual disturbance, epigastric pain. Treat with antihypertensive and magnesium sulphate; plan delivery based on severity and gestation.",
+      "Anaemia in Pregnancy — Section 11.10\nHb < 11 g/dL in pregnancy is anaemia; < 7 g/dL is severe and requires urgent management — IV iron or transfusion if symptomatic, search for cause (iron deficiency, malaria, hookworm, haemoglobinopathy)."
+    ]
+  }
+]

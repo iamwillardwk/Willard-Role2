@@ -1,0 +1,22 @@
+# Secrets — never commit real API keys
+.env
+
+# Llama model files — multi-GB, must not be pushed to GitHub
+models/
+
+# Python bytecode cache (auto-generated, regenerated on every run)
+__pycache__/
+*.pyc
+
+# Virtual environments — every developer creates their own locally
+venv/
+.venv/
+
+# Parser failure logs — local forensics, may contain patient data
+logs/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+openai
+requests
+python-dotenv
+pydantic
+tenacity
+tiktoken
+numpy
+psutil
+huggingface_hub
