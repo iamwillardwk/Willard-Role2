@@ -193,6 +193,7 @@ FALLBACK_RESPONSE = DiagnosticResponse(
     follow_up_questions=["Please retry the query, or escalate if urgent."],
     recommended_tests=["Manual clinical assessment required."],
     confidence_overall="low",
+    pipeline_confidence="low",
 )
 
 

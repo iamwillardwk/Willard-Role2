@@ -121,19 +121,19 @@ def assemble_messages(symptoms: str, guidelines_text: str) -> List[dict]:
     ]
 
 
-def _calibrate_in_place(response: DiagnosticResponse) -> None:
+def _calibrate(response: DiagnosticResponse) -> DiagnosticResponse:
     """
-    Run calibration on response.diagnoses, replacing them with calibrated
-    DiagnosisItem objects.
+    Return a new DiagnosticResponse with calibrated diagnoses.
 
-    Internal helper — not exported. The dict ↔ Pydantic round-trip is
-    necessary because calibrate_probabilities() works on dicts (so the
-    algorithm is reusable and easily tested in isolation), while the
-    pipeline carries DiagnosticResponse / DiagnosisItem typed objects.
+    Internal helper — not exported. Returns a new object via model_copy()
+    rather than mutating in place, so calibration is safe if the schema is
+    ever frozen (ConfigDict(frozen=True)).
     """
     diagnosis_dicts = [diagnosis.model_dump() for diagnosis in response.diagnoses]
     calibrated_dicts = calibrate_probabilities(diagnosis_dicts)
-    response.diagnoses = [DiagnosisItem(**d) for d in calibrated_dicts]
+    return response.model_copy(
+        update={"diagnoses": [DiagnosisItem(**d) for d in calibrated_dicts]}
+    )
 
 
 def run_mediassist_pipeline(
@@ -204,10 +204,11 @@ def run_mediassist_pipeline(
         return FALLBACK_RESPONSE
 
     # ─── Stage 7: Calibration ───────────────────────────────────────────
-    _calibrate_in_place(response)
+    response = _calibrate(response)
 
     # ─── Stage 8: Strategist ────────────────────────────────────────────
-    if not strategist_check(response):
+    pipeline_confidence = strategist_check(response)
+    if pipeline_confidence is None:
         return FALLBACK_RESPONSE
 
-    return response
+    return response.model_copy(update={"pipeline_confidence": pipeline_confidence})

@@ -36,6 +36,8 @@ calibrated response and primarily verifies the calibrator did its job
 plus the relationship checks calibration cannot perform on its own.
 """
 
+from typing import Literal, Optional
+
 from shared.schemas import DiagnosticResponse
 
 
@@ -58,7 +60,9 @@ HIGH_CONFIDENCE_TOP_THRESHOLD = 60
 LOW_CONFIDENCE_TOP_THRESHOLD = 40
 
 
-def strategist_check(response: DiagnosticResponse) -> bool:
+def strategist_check(
+    response: DiagnosticResponse,
+) -> Optional[Literal["low", "medium", "high"]]:
     """
     Run all coherence checks on a DiagnosticResponse.
 
@@ -67,8 +71,9 @@ def strategist_check(response: DiagnosticResponse) -> bool:
                   Auditor and (in production) been calibrated.
 
     Returns:
-        True  if all HARD checks pass. Soft warnings do not affect this.
-        False if any hard check fails. The reason is printed.
+        The pipeline-computed confidence level ("low" | "medium" | "high")
+        if all HARD checks pass. Soft warnings do not affect this.
+        None if any hard check fails. The reason is printed.
     """
     diagnoses = response.diagnoses
 
@@ -79,7 +84,7 @@ def strategist_check(response: DiagnosticResponse) -> bool:
             f"[Strategist] FAILED — probabilities sum to {total}, "
             f"expected 100±{SUM_TOLERANCE}."
         )
-        return False
+        return None
 
     # ─── Check 2 (HARD): no extreme probabilities ──────────────────────
     extreme_conditions = [
@@ -93,7 +98,7 @@ def strategist_check(response: DiagnosticResponse) -> bool:
             f"[{MIN_PROBABILITY}, {MAX_PROBABILITY}]: "
             f"{', '.join(extreme_conditions)}."
         )
-        return False
+        return None
 
     # ─── Check 3 (HARD): ranks are sequential 1..N ─────────────────────
     expected_ranks = list(range(1, len(diagnoses) + 1))
@@ -103,7 +108,7 @@ def strategist_check(response: DiagnosticResponse) -> bool:
             f"[Strategist] FAILED — ranks are {actual_ranks}, "
             f"expected {expected_ranks}."
         )
-        return False
+        return None
 
     # ─── Check 4 (HARD): probabilities non-increasing with rank ────────
     # By definition, rank 1 should have the highest probability. We check
@@ -118,31 +123,32 @@ def strategist_check(response: DiagnosticResponse) -> bool:
                 f"rank {i + 1} has {probabilities[i]}% but rank {i + 2} "
                 f"has {probabilities[i + 1]}%."
             )
-            return False
+            return None
 
     # ─── Check 5 (SOFT): confidence_overall coherent with top probability ──
-    # We surface this discrepancy as a WARNING for live observation but do
-    # NOT fail the response — confidence rating is partly subjective and
-    # downstream consumers (the doctor's UI) may want to display the
-    # warning rather than reject the entire response.
+    # Compute the pipeline's verdict from the calibrated probabilities.
+    # Mismatch with the LLM's self-reported confidence_overall is logged as
+    # a WARNING but does NOT fail the response — confidence is partly
+    # subjective. The computed value is returned so the orchestrator can
+    # write it back into pipeline_confidence on the DiagnosticResponse.
     top_probability = probabilities[0]
     if top_probability >= HIGH_CONFIDENCE_TOP_THRESHOLD:
-        expected_confidence = "high"
+        pipeline_conf: Literal["low", "medium", "high"] = "high"
     elif top_probability < LOW_CONFIDENCE_TOP_THRESHOLD:
-        expected_confidence = "low"
+        pipeline_conf = "low"
     else:
-        expected_confidence = "medium"
+        pipeline_conf = "medium"
 
-    if response.confidence_overall != expected_confidence:
+    if response.confidence_overall != pipeline_conf:
         print(
             f"[Strategist] WARNING — top probability {top_probability}% "
-            f"suggests confidence='{expected_confidence}', "
-            f"but response says '{response.confidence_overall}'. "
+            f"suggests confidence='{pipeline_conf}', "
+            f"but LLM reported '{response.confidence_overall}'. "
             "Not a hard failure."
         )
 
     print(
         f"[Strategist] PASSED — sum={total}, top={top_probability}%, "
-        f"confidence={response.confidence_overall}."
+        f"pipeline_confidence={pipeline_conf}."
     )
-    return True
+    return pipeline_conf

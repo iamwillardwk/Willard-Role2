@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 
 from role3.parser import (
+    FALLBACK_RESPONSE,
     LOG_DIRECTORY,
     parse_llm_response,
     parse_llm_response_safe,
@@ -247,12 +248,36 @@ def test_failure_writes_forensic_log() -> None:
 
 
 # ----------------------------------------------------------------------------
+# Schema contract — FALLBACK_RESPONSE must always satisfy the live schema
+# ----------------------------------------------------------------------------
+
+def test_fallback_response_is_valid() -> None:
+    """FALLBACK_RESPONSE must always be a valid DiagnosticResponse.
+
+    This test exists so that adding a new required field to the schema
+    produces an immediate, clear failure here rather than a cryptic
+    AttributeError somewhere in the pipeline at runtime.
+    """
+    if not isinstance(FALLBACK_RESPONSE, DiagnosticResponse):
+        print(
+            f"FAIL  FALLBACK_RESPONSE is {type(FALLBACK_RESPONSE).__name__}, "
+            "not DiagnosticResponse"
+        )
+        return
+    assert FALLBACK_RESPONSE.confidence_overall == "low"
+    assert FALLBACK_RESPONSE.pipeline_confidence == "low"
+    assert len(FALLBACK_RESPONSE.diagnoses) == 1
+    print("PASS  FALLBACK_RESPONSE is a valid DiagnosticResponse")
+
+
+# ----------------------------------------------------------------------------
 # Test runner
 # ----------------------------------------------------------------------------
 
 if __name__ == "__main__":
     print("Running role3/parser.py tests...\n")
 
+    test_fallback_response_is_valid()
     test_happy_path_baseline()
     test_failure_1_markdown_fences()
     test_failure_2_prose_before()

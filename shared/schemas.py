@@ -23,9 +23,13 @@ Note on Pydantic versions:
     only the decorator names and field-keyword names differ.
 """
 
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
+
+# Bump when any field is added, removed, or renamed.
+# Benson's backend can log or assert on this at startup to detect contract drift.
+SCHEMA_VERSION = "1.1.0"
 
 
 class DiagnosisItem(BaseModel):
@@ -113,10 +117,18 @@ class DiagnosticResponse(BaseModel):
         description="Diagnostic tests to confirm or rule out diagnoses.",
     )
 
-    # confidence_overall: a closed set of three values. Literal forces the LLM
-    # to pick one of the three and rejects anything else (e.g. 'medium-high').
+    # confidence_overall: the LLM's self-reported confidence. A closed set of
+    # three values — Literal rejects anything outside this set (e.g. 'medium-high').
     confidence_overall: Literal["low", "medium", "high"] = Field(
-        description="Strategist's overall coherence rating.",
+        description="LLM's self-reported confidence in its own output.",
+    )
+
+    # pipeline_confidence: the Strategist's computed verdict, written back by
+    # run_mediassist_pipeline() after Stage 8. None until the pipeline sets it;
+    # Benson's backend should prefer this over confidence_overall when present.
+    pipeline_confidence: Optional[Literal["low", "medium", "high"]] = Field(
+        default=None,
+        description="Strategist-computed confidence, set by the pipeline after calibration.",
     )
 
     @field_validator("diagnoses")

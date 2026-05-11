@@ -9,8 +9,8 @@ Ten scenarios:
     1. Basic normalisation (input doesn't sum to 100).
     2. High-extreme clipping (100% input).
     3. Low-extreme clipping (0% input).
-    4. All-zero input → flat distribution.
-    5. Empty list → empty list.
+    4. All-zero input -> flat distribution.
+    5. Empty list -> empty list.
     6. Single-diagnosis case.
     7. Idempotence on already-calibrated input.
     8. Sort by probability descending.
@@ -61,14 +61,14 @@ def _make(probabilities, ranks=None):
 # ----------------------------------------------------------------------------
 
 def test_basic_normalisation() -> None:
-    """[80, 45, 30] sums to 155 → renormalises to sum exactly 100."""
+    """[80, 45, 30] sums to 155 -> renormalises to sum exactly 100."""
     diagnoses = _make([80, 45, 30])
     result = calibrate_probabilities(diagnoses)
     total = sum(d["probability"] for d in result)
     if total != 100:
         print(f"FAIL  basic — sum is {total}, expected 100")
         return
-    print(f"PASS  basic — [80,45,30] → {[d['probability'] for d in result]}, sum=100")
+    print(f"PASS  basic -- [80,45,30] -> {[d['probability'] for d in result]}, sum=100")
 
 
 # ----------------------------------------------------------------------------
@@ -92,7 +92,7 @@ def test_clipping_high_extreme() -> None:
         print(f"FAIL  high extreme — sum != 100")
         return
 
-    print(f"PASS  high extreme — [100, 0] → top={top} (≤ {MAX_PROBABILITY} + drift)")
+    print(f"PASS  high extreme -- [100, 0] -> top={top} (<= {MAX_PROBABILITY} + drift)")
 
 
 # ----------------------------------------------------------------------------
@@ -106,10 +106,10 @@ def test_clipping_low_extreme() -> None:
     bottom = min(d["probability"] for d in result)
 
     if bottom < MIN_PROBABILITY:
-        print(f"FAIL  low extreme — bottom is {bottom}, expected ≥ {MIN_PROBABILITY}")
+        print(f"FAIL  low extreme -- bottom is {bottom}, expected >= {MIN_PROBABILITY}")
         return
 
-    print(f"PASS  low extreme — bottom probability = {bottom} (≥ {MIN_PROBABILITY})")
+    print(f"PASS  low extreme -- bottom probability = {bottom} (>= {MIN_PROBABILITY})")
 
 
 # ----------------------------------------------------------------------------
@@ -132,7 +132,7 @@ def test_all_zeros_treated_as_flat() -> None:
         print(f"FAIL  all zeros — distribution not flat: {probs}")
         return
 
-    print(f"PASS  all zeros → flat {probs}, sum=100")
+    print(f"PASS  all zeros -> flat {probs}, sum=100")
 
 
 # ----------------------------------------------------------------------------
@@ -169,7 +169,7 @@ def test_single_diagnosis() -> None:
         print(f"FAIL  single — rank is {result[0]['rank']}, expected 1")
         return
 
-    print("PASS  single diagnosis → probability=100, rank=1")
+    print("PASS  single diagnosis -> probability=100, rank=1")
 
 
 # ----------------------------------------------------------------------------
@@ -195,7 +195,7 @@ def test_idempotence_already_calibrated() -> None:
             print(f"FAIL  idempotence — drifted too far: {probs} vs {expected}")
             return
 
-    print(f"PASS  idempotence — [70, 20, 10] → {probs} (≤2 drift per value)")
+    print(f"PASS  idempotence -- [70, 20, 10] -> {probs} (<=2 drift per value)")
 
 
 # ----------------------------------------------------------------------------
@@ -212,7 +212,7 @@ def test_sort_by_probability() -> None:
         print(f"FAIL  sort — output not descending: {probs}")
         return
 
-    print(f"PASS  sort descending — input [20, 50, 30] → output {probs}")
+    print(f"PASS  sort descending -- input [20, 50, 30] -> output {probs}")
 
 
 # ----------------------------------------------------------------------------
@@ -252,10 +252,10 @@ def test_round_to_integers_helper() -> None:
     for values in test_cases:
         result = round_to_integers_summing_to_100(values)
         if sum(result) != 100:
-            print(f"FAIL  round helper — {values} → {result}, sum={sum(result)}")
+            print(f"FAIL  round helper -- {values} -> {result}, sum={sum(result)}")
             return
         if len(result) != len(values):
-            print(f"FAIL  round helper — length changed: {len(values)} → {len(result)}")
+            print(f"FAIL  round helper -- length changed: {len(values)} -> {len(result)}")
             return
 
     print(f"PASS  round_to_integers_summing_to_100 always sums to 100")
