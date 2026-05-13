@@ -1,0 +1,130 @@
+"""
+benchmarks/benchmark_rerank.py
+-------------------------------
+Stage 6.1 — Re-ranking Before/After Comparison
+
+Compares Precision@k before and after applying cross-encoder re-ranking.
+This produces the evidence for your report showing re-ranking improves
+retrieval quality.
+
+Usage:
+    python -m benchmarks.benchmark_rerank
+"""
+
+from __future__ import annotations
+import csv
+import os
+from datetime import datetime
+
+from retrieval.encoder import encode_query
+from retrieval.searcher import STGSearcher
+from reranking.reranker import Reranker
+from evaluation.golden_dataset import load_golden_dataset
+from evaluation.metrics import precision_at_k, recall_at_k, ndcg_at_k
+from utils.config import config
+from utils.logger import get_logger
+
+log = get_logger(__name__)
+
+RESULTS_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "benchmark_results")
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+
+def run_rerank_benchmark(k: int | None = None, top_n: int | None = None) -> str:
+    """
+    Run before/after re-ranking comparison.
+
+    Args:
+        k:     Initial retrieval size (default: config.top_k).
+        top_n: Number of results to keep after re-ranking (default: config.rerank_top_n).
+
+    Returns:
+        Path to the saved CSV file.
+    """
+    k      = k      or config.top_k
+    top_n  = top_n  or config.rerank_top_n
+    eval_k = top_n  # compare at the same cutoff
+
+    queries  = load_golden_dataset()
+    searcher = STGSearcher()
+    reranker = Reranker()
+
+    before_metrics = {"precision": [], "recall": [], "ndcg": []}
+    after_metrics  = {"precision": [], "recall": [], "ndcg": []}
+
+    for gq in queries:
+        query_vec = encode_query(gq.query)
+        chunks    = searcher.search(query_vec, k=k)
+
+        # Before re-ranking (just take top_n from bi-encoder results)
+        before_ids = [c.chunk_id for c in chunks[:top_n]]
+        before_metrics["precision"].append(
+            precision_at_k(before_ids, gq.relevant_chunk_ids, eval_k)
+        )
+        before_metrics["recall"].append(
+            recall_at_k(before_ids, gq.relevant_chunk_ids, eval_k)
+        )
+        before_metrics["ndcg"].append(
+            ndcg_at_k(before_ids, gq.relevant_chunk_ids, eval_k)
+        )
+
+        # After re-ranking
+        reranked  = reranker.rerank(gq.query, chunks, top_n=top_n)
+        after_ids = [c.chunk_id for c in reranked]
+        after_metrics["precision"].append(
+            precision_at_k(after_ids, gq.relevant_chunk_ids, eval_k)
+        )
+        after_metrics["recall"].append(
+            recall_at_k(after_ids, gq.relevant_chunk_ids, eval_k)
+        )
+        after_metrics["ndcg"].append(
+            ndcg_at_k(after_ids, gq.relevant_chunk_ids, eval_k)
+        )
+
+    n = len(queries)
+
+    def mean(lst): return sum(lst) / len(lst) if lst else 0
+
+    rows = [
+        {
+            "stage":        "Before re-ranking (bi-encoder only)",
+            "precision_at_k": mean(before_metrics["precision"]),
+            "recall_at_k":    mean(before_metrics["recall"]),
+            "ndcg_at_k":      mean(before_metrics["ndcg"]),
+            "k": eval_k,
+        },
+        {
+            "stage":        "After re-ranking (cross-encoder)",
+            "precision_at_k": mean(after_metrics["precision"]),
+            "recall_at_k":    mean(after_metrics["recall"]),
+            "ndcg_at_k":      mean(after_metrics["ndcg"]),
+            "k": eval_k,
+        },
+    ]
+
+    # Print summary
+    print(f"\n  RE-RANKING BENCHMARK (k={k}, top_n={top_n}, n_queries={n})")
+    print(f"  {'Stage':<40} {'P@k':>8} {'R@k':>8} {'NDCG@k':>8}")
+    print(f"  {'-'*68}")
+    for row in rows:
+        print(
+            f"  {row['stage']:<40} "
+            f"{row['precision_at_k']:>8.4f} "
+            f"{row['recall_at_k']:>8.4f} "
+            f"{row['ndcg_at_k']:>8.4f}"
+        )
+
+    # Save CSV
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    csv_path  = os.path.join(RESULTS_DIR, f"rerank_benchmark_{timestamp}.csv")
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["stage", "precision_at_k", "recall_at_k", "ndcg_at_k", "k"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+    log.info(f"Re-ranking benchmark saved to: {csv_path}")
+    return csv_path
+
+
+if __name__ == "__main__":
+    run_rerank_benchmark()

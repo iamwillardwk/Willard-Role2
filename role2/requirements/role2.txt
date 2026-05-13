@@ -1,0 +1,33 @@
+# MediAssist — Role 2: Retrieval Engine & Prompt Engineering Specialist
+# Install with: pip install -r requirements/role2.txt
+
+# ── Core ML / Embeddings ──────────────────────────────────────────────────────
+sentence-transformers>=2.7.0     # Query encoding + cross-encoder re-ranking
+numpy>=1.26.0                    # Vector math, cosine similarity
+
+# ── Vector Database (shared with Role 1) ─────────────────────────────────────
+chromadb>=0.5.0                  # ChromaDB client — connects to Role 1's DB
+
+# ── LLM Providers ────────────────────────────────────────────────────────────
+openai>=1.30.0                   # GPT-3.5 (development mode)
+requests>=2.31.0                 # Ollama HTTP API (local Llama 3)
+
+# ── Token Counting ───────────────────────────────────────────────────────────
+tiktoken>=0.7.0                  # Token counting for OpenAI models
+transformers>=4.40.0             # HuggingFace tokenizer for Llama token counting
+
+# ── Sparse Retrieval (Hybrid Search) ─────────────────────────────────────────
+rank-bm25>=0.2.2                 # BM25 sparse retrieval
+
+# ── RAG Evaluation ───────────────────────────────────────────────────────────
+ragas>=0.1.0                     # Faithfulness, relevance and context metrics
+datasets>=2.19.0                 # HuggingFace Datasets (required by RAGAS)
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0             # Load .env configuration
+pytest>=8.0.0                    # Test runner for Role 2 unit tests
+scikit-learn>=1.4.0              # cosine_similarity utility for benchmarking
+pydantic>=2.12.0                 # configuration validation and shared schema structures
+tenacity>=9.1.0                  # retry logic for network/API calls
+psutil>=5.9.0                    # optional process monitoring and performance utilities
+huggingface_hub>=1.14.0          # model download and cache management

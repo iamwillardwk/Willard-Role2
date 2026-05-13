@@ -7,3 +7,5 @@ tiktoken
 numpy
 psutil
 huggingface_hub
+chromadb
+sentence-transformers
